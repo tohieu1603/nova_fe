@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Embed - Nova AI Chat</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: white;
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2.5rem;
+    }
+    .subtitle {
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .demo-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    .demo-card h2 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+    .demo-card p {
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .code-block {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .code-block .comment {
+      color: #6a9955;
+    }
+    .code-block .tag {
+      color: #569cd6;
+    }
+    .code-block .attr {
+      color: #9cdcfe;
+    }
+    .code-block .string {
+      color: #ce9178;
+    }
+    .options-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    .options-table th,
+    .options-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    .options-table th {
+      background: #f5f5f5;
+      font-weight: 600;
+      color: #333;
+    }
+    .options-table code {
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .api-section {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    .api-section h3 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .api-section code {
+      display: block;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 10px 15px;
+      border-radius: 4px;
+      margin: 5px 0;
+    }
+    .test-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .test-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .test-btn.primary {
+      background: #4F46E5;
+      color: white;
+    }
+    .test-btn.primary:hover {
+      background: #4338CA;
+    }
+    .test-btn.secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .test-btn.secondary:hover {
+      background: #d1d5db;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Nova AI Chat Widget</h1>
+    <p class="subtitle">Nhung chat AI vao website cua ban chi voi 1 dong code</p>
+
+    <!-- Basic Usage -->
+    <div class="demo-card">
+      <h2>1. Cach su dung co ban</h2>
+      <p>Chi can them 1 dong script vao cuoi the <code>&lt;body&gt;</code> cua website:</p>
+      <div class="code-block">
+<span class="comment">&lt;!-- Them vao truoc &lt;/body&gt; --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="string">"https://your-domain.com/embed.js"</span>
+        <span class="attr">data-shop-id</span>=<span class="string">"YOUR_SHOP_ID"</span><span class="tag">&gt;&lt;/script&gt;</span>
+      </div>
+    </div>
+
+    <!-- Advanced Options -->
+    <div class="demo-card">
+      <h2>2. Tuy chinh nang cao</h2>
+      <p>Ban co the tuy chinh giao dien va vi tri cua widget:</p>
+      <div class="code-block">
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="string">"https://your-domain.com/embed.js"</span>
+        <span class="attr">data-shop-id</span>=<span class="string">"my-shop"</span>
+        <span class="attr">data-position</span>=<span class="string">"bottom-right"</span>
+        <span class="attr">data-primary-color</span>=<span class="string">"#4F46E5"</span>
+        <span class="attr">data-greeting</span>=<span class="string">"Chao ban! Can ho tro gi?"</span>
+        <span class="attr">data-button-size</span>=<span class="string">"60"</span><span class="tag">&gt;&lt;/script&gt;</span>
+      </div>
+
+      <table class="options-table">
+        <thead>
+          <tr>
+            <th>Thuoc tinh</th>
+            <th>Mo ta</th>
+            <th>Gia tri mac dinh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>data-shop-id</code></td>
+            <td>ID cua shop (bat buoc)</td>
+            <td>default</td>
+          </tr>
+          <tr>
+            <td><code>data-position</code></td>
+            <td>Vi tri: bottom-right, bottom-left, top-right, top-left</td>
+            <td>bottom-right</td>
+          </tr>
+          <tr>
+            <td><code>data-primary-color</code></td>
+            <td>Mau chinh cua widget (hex)</td>
+            <td>#4F46E5</td>
+          </tr>
+          <tr>
+            <td><code>data-greeting</code></td>
+            <td>Loi chao khi widget chua mo</td>
+            <td>Xin chao! Minh co the giup gi?</td>
+          </tr>
+          <tr>
+            <td><code>data-button-size</code></td>
+            <td>Kich thuoc nut chat (px)</td>
+            <td>60</td>
+          </tr>
+          <tr>
+            <td><code>data-z-index</code></td>
+            <td>Z-index cua widget</td>
+            <td>9999</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- JavaScript API -->
+    <div class="demo-card">
+      <h2>3. JavaScript API</h2>
+      <p>Dieu khien widget bang JavaScript:</p>
+
+      <div class="api-section">
+        <h3>Cac phuong thuc</h3>
+        <code>NovaChat.open()    // Mo widget</code>
+        <code>NovaChat.close()   // Dong widget</code>
+        <code>NovaChat.toggle()  // Toggle widget</code>
+        <code>NovaChat.isOpen()  // Kiem tra trang thai</code>
+      </div>
+
+      <div class="test-buttons">
+        <button class="test-btn primary" onclick="NovaChat && NovaChat.open()">Mo Chat</button>
+        <button class="test-btn secondary" onclick="NovaChat && NovaChat.close()">Dong Chat</button>
+        <button class="test-btn secondary" onclick="NovaChat && NovaChat.toggle()">Toggle</button>
+      </div>
+    </div>
+
+    <!-- Events -->
+    <div class="demo-card">
+      <h2>4. Lang nghe su kien</h2>
+      <p>Nhan su kien tu widget:</p>
+      <div class="code-block">
+<span class="comment">// Lang nghe khi widget dong</span>
+window.addEventListener(<span class="string">'message'</span>, function(event) {
+  if (event.data.type === <span class="string">'nova-close-widget'</span>) {
+    console.log(<span class="string">'Widget da dong'</span>);
+  }
+});
+      </div>
+    </div>
+  </div>
+
+  <!-- Load embed script for demo -->
+  <script
+    src="/embed.js"
+    data-shop-id="demo-shop"
+    data-position="bottom-right"
+    data-primary-color="#4F46E5"
+    data-greeting="Chao ban! Day la demo widget. Ban can ho tro gi?"
+  ></script>
+</body>
+</html>
