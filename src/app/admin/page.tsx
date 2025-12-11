@@ -93,10 +93,11 @@ export default function AdminDashboard() {
     }
   };
 
-  const formatNumber = (num: number) => {
-    if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
-    if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
-    return num.toLocaleString();
+  const formatNumber = (num: number | undefined | null) => {
+    const n = num ?? 0;
+    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+    if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+    return n.toLocaleString();
   };
 
   const getIntentBadge = (intent: string | null) => {

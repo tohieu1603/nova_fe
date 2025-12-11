@@ -98,7 +98,7 @@ export default function UserDetailPage() {
     }
   };
 
-  const formatNumber = (n: number) => n.toLocaleString('vi-VN');
+  const formatNumber = (n: number | undefined | null) => (n ?? 0).toLocaleString('vi-VN');
   const formatDate = (d: string | null) => d ? new Date(d).toLocaleString('vi-VN') : '-';
 
   if (loading) {

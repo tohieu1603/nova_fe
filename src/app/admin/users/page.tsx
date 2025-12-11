@@ -169,7 +169,7 @@ export default function UsersPage() {
     }
   };
 
-  const formatNumber = (n: number) => n.toLocaleString('vi-VN');
+  const formatNumber = (n: number | undefined | null) => (n ?? 0).toLocaleString('vi-VN');
   const formatDate = (d: string | null) => d ? new Date(d).toLocaleDateString('vi-VN') : '-';
 
   const totalPages = Math.ceil(total / limit);

@@ -130,7 +130,7 @@ export default function FunnelDashboard() {
     }
   };
 
-  const fmt = (n: number) => n.toLocaleString();
+  const fmt = (n: number | undefined | null) => (n ?? 0).toLocaleString();
   const pct = (n: number, total: number) => total > 0 ? ((n / total) * 100).toFixed(1) : '0';
   const totalRisk = data ? Object.values(data.risk_distribution).reduce((a, b) => a + b, 0) : 0;
 

@@ -27,7 +27,7 @@ import {
 import toast from 'react-hot-toast';
 import AdminLayout from '@/components/admin/AdminLayout';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+const API_URL = `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api`;
 
 interface AIAssistant {
   id: number;
@@ -193,19 +193,19 @@ export default function AssistantsPage() {
             </div>
             <div className="bg-white rounded-xl p-4 shadow-sm">
               <p className="text-sm text-gray-500">Conversations</p>
-              <p className="text-2xl font-bold text-blue-600">{stats.total_conversations.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-blue-600">{(stats.total_conversations ?? 0).toLocaleString()}</p>
             </div>
             <div className="bg-white rounded-xl p-4 shadow-sm">
               <p className="text-sm text-gray-500">Messages</p>
-              <p className="text-2xl font-bold text-purple-600">{stats.total_messages.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-purple-600">{(stats.total_messages ?? 0).toLocaleString()}</p>
             </div>
             <div className="bg-white rounded-xl p-4 shadow-sm">
               <p className="text-sm text-gray-500">Tokens</p>
-              <p className="text-2xl font-bold text-orange-600">{(stats.total_tokens / 1000).toFixed(1)}K</p>
+              <p className="text-2xl font-bold text-orange-600">{((stats.total_tokens ?? 0) / 1000).toFixed(1)}K</p>
             </div>
             <div className="bg-white rounded-xl p-4 shadow-sm">
               <p className="text-sm text-gray-500">Chi phi</p>
-              <p className="text-2xl font-bold text-red-600">${stats.total_cost.toFixed(4)}</p>
+              <p className="text-2xl font-bold text-red-600">${(stats.total_cost ?? 0).toFixed(4)}</p>
             </div>
           </div>
         )}

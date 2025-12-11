@@ -35,7 +35,7 @@ import {
 import toast from 'react-hot-toast';
 import AdminLayout from '@/components/admin/AdminLayout';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+const API_URL = `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api`;
 
 interface KnowledgeDocument {
   id: string;

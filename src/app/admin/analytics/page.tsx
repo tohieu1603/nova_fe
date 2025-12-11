@@ -100,8 +100,8 @@ export default function AnalyticsDashboard() {
     }
   };
 
-  const fmt = (num: number) => num.toLocaleString();
-  const fmtUsd = (num: number) => `$${num.toFixed(4)}`;
+  const fmt = (num: number | undefined | null) => (num ?? 0).toLocaleString();
+  const fmtUsd = (num: number | undefined | null) => `$${(num ?? 0).toFixed(4)}`;
 
   return (
     <AdminLayout
